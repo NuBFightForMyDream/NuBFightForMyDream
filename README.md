@@ -8,7 +8,7 @@
 ## 📕 Education Profile
 - Graduated from Suankularb Witthayalai School and Triamudom Suksa School in **Arts-Mathematics Degree** (GPAX 3.30)
 - Studied **Electrical Engineering (108)** at Chulalongkorn University (GPAX 2.88) .
-- Currently Studying Bachelor Degree in Department of **Computer Engineering (52)** at Chulalongkorn University (GPAX 2.96) [Changed major]
+- Currently Studying Bachelor Degree in Department of **Computer Engineering (52)** at Chulalongkorn University (Expected GPAX 2.50) [Changed major]
 - Having Plan to take minors in **Faculty of Industrial Engineering at Chulalongkorn University**
 
 ## 🗄️ Teaching Experiences
