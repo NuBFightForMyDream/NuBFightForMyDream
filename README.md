@@ -117,6 +117,16 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
   <a href="https://github.com/NuBFightForMyDream/Intania_Department_Calculator_2025"><img src="assets/cards/project-intania-calc.svg" width="32%" alt="Intania Department Calculator 2025" /></a>
 </p>
 
+<details open>
+<summary><h3>🤖 AI-Assisted Side Projects</h3></summary>
+
+<p align="center">
+  <a href="https://github.com/NuBFightForMyDream/Find_Your_Dream_Department"><img src="assets/cards/side-dream-dept.svg" width="32%" alt="Find Your Dream Department" /></a>
+  <a href="https://github.com/NuBFightForMyDream/CompEngChula2566_Graduation_Checklist"><img src="assets/cards/side-grad-checklist.svg" width="32%" alt="CompEngChula Graduation Roadmap, curriculum 2566" /></a>
+</p>
+
+</details>
+
 </details>
 
 ## 🏆 Extracurricular Activities

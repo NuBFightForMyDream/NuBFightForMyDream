@@ -86,6 +86,44 @@ def pipeline(k, a, b, s):
     o += R(650, 110, 78, 188, "#fff", 12, k, 4) + "".join(R(662 + i * 19, 280 - h, 14, h, c, 3) for i, (h, c) in enumerate(((34, s), (58, b), (84, a))))
     return o + P("M664 174L682 156L696 164L716 134", k, 4)
 
+def dept_icon(d, x, y, c, bg):
+    """A ~30 px icon for one Intania department, centred on (x, y)."""
+    f = lambda d_: P(d_, fill=c)
+    s = lambda d_, w=3: P(d_, c, w)
+    return {
+     "CP": R(x - 14, y - 12, 28, 19, "none", 3, c, 3) + s(f"M{x} {y + 7}V{y + 12}M{x - 8} {y + 13}H{x + 8}"),
+     "EE": f(f"M{x + 3} {y - 15}L{x - 9} {y + 2}H{x - 1}L{x - 4} {y + 15}L{x + 9} {y - 3}H{x + 1}Z"),
+     "IE": f(f"M{x - 14} {y + 12}V{y - 2}L{x - 6} {y + 3}V{y - 2}L{x + 2} {y + 3}V{y - 13}H{x + 9}V{y + 12}Z"),
+     "ME": C(x, y, 11, "none", c, 6).replace("/>", ' stroke-dasharray="4.3 4.3"/>') + C(x, y, 8, c) + C(x, y, 3.5, bg),
+     "CE": P(f"M{x - 11} {y + 5}A11 11 0 0 1 {x + 11} {y + 5}Z", fill=c) + R(x - 15, y + 5, 30, 5, c, 2) + R(x - 2, y - 7, 4, 8, bg, 1),
+     "CHE": s(f"M{x - 4} {y - 13}V{y - 4}L{x - 12} {y + 12}H{x + 12}L{x + 4} {y - 4}V{y - 13}M{x - 7} {y - 13}H{x + 7}") + f(f"M{x - 8} {y + 4}L{x - 12} {y + 12}H{x + 12}L{x + 8} {y + 4}Z"),
+     "ENV": s(f"M{x} {y + 14}V{y - 2}") + f(f"M{x} {y - 2}C{x - 2} {y - 12} {x - 12} {y - 13} {x - 14} {y - 10}C{x - 13} {y - 2} {x - 5} {y + 1} {x} {y - 2}Z")
+            + f(f"M{x} {y + 3}C{x + 2} {y - 7} {x + 11} {y - 9} {x + 14} {y - 6}C{x + 13} {y + 2} {x + 5} {y + 6} {x} {y + 3}Z"),
+     "SV": C(x - 3, y - 3, 8, "none", c, 3.5) + s(f"M{x + 3} {y + 3}L{x + 12} {y + 12}", 5),
+     "PE": f(f"M{x} {y - 15}C{x + 7} {y - 4} {x + 11} {y + 1} {x + 11} {y + 4}A11 11 0 0 1 {x - 11} {y + 4}C{x - 11} {y + 1} {x - 7} {y - 4} {x} {y - 15}Z"),
+     "AE": R(x - 15, y - 2, 30, 11, c, 4) + f(f"M{x - 9} {y - 1}L{x - 5} {y - 10}H{x + 5}L{x + 9} {y - 1}Z") + C(x - 8, y + 10, 4.5, c, bg, 2) + C(x + 8, y + 10, 4.5, c, bg, 2),
+     "MT": f(f"M{x - 14} {y + 12}L{x - 11} {y + 3}H{x - 2}L{x + 1} {y + 12}ZM{x - 1} {y + 12}L{x + 2} {y + 3}H{x + 11}L{x + 14} {y + 12}ZM{x - 7} {y + 1}L{x - 4} {y - 8}H{x + 5}L{x + 8} {y + 1}Z"),
+     "NT": "".join(f'<ellipse cx="{x}" cy="{y}" rx="15" ry="5.5" fill="none" stroke="{c}" stroke-width="2.5" transform="rotate({r} {x} {y})"/>' for r in (0, 60, 120)) + C(x, y, 3.5, c),
+     "GE": f(f"M{x - 15} {y + 12}L{x - 5} {y - 7}L{x} {y}L{x + 5} {y - 4}L{x + 15} {y + 12}Z") + P(f"M{x - 8} {y - 1}L{x - 5} {y - 7}L{x - 2} {y - 3}", bg, 2),
+    }[d]
+
+def departments(k, a, b, s):
+    # The 13 Intania departments as icon tiles, five over four over four; CP is the dream pick.
+    rows = (("CP", "EE", "IE", "ME", "CE"), ("CHE", "ENV", "SV", "PE"), ("AE", "MT", "NT", "GE"))
+    o = ""
+    for r, row in enumerate(rows):
+        x0 = 434 + (31 if r else 0)
+        for i, d in enumerate(row):
+            x, y = x0 + i * 62, 74 + r * 74
+            hit = d == "CP"
+            o += R(x, y, 56, 64, a if hit else "#fff", 12, "none" if hit else s, 0 if hit else 3)
+            o += dept_icon(d, x + 28, y + 25, "#fff" if hit else k, a if hit else "#fff")
+            o += T(x + 28, y + 57, d, 13, "#fff" if hit else k, 800, "middle")
+    pin = P("M0 0C-9 -17 -25 -28 -25 -46A25 25 0 1 1 25 -46C25 -28 9 -17 0 0Z", "#fff", 3, b) + C(0, -46, 9, "#fff")
+    o += f'<g transform="translate(462 82) scale(.62)">{pin}</g>'
+    heart = lambda x, y: P(f"M{x} {y + 9}L{x - 10} {y - 1}A5.5 5.5 0 0 1 {x} {y - 8}A5.5 5.5 0 0 1 {x + 10} {y - 1}Z", fill=b)
+    return o + R(470, 314, 236, 54, k, 27) + heart(500, 342) + T(522, 350, "MY DREAM · CP", 22, "#fff", 800)
+
 D = lambda *x: x
 # name: (footer line 1, footer line 2, footer colour, alt, cover file OR drawing spec)
 # drawing spec: (fn, background, ink, accent a, accent b, soft, label, title lines, subtitle)
@@ -102,6 +140,10 @@ CARDS = {
  # Personal projects
  "project-lendrisk": ("LendRisk · Credit Risk Modeling", "589k loans, scorecard, Streamlit app", "#2C5A4B", "LendRisk, credit risk modeling on Lending Club loan data", "lendrisk"),
  "project-intania-calc": ("Intania Dept. Calculator · 2025", "Streamlit app in pure Python, 1,500+ views", "#8E1B1B", "Intania Department Calculator 2025", "intania-calc"),
+ # AI-assisted side projects
+ "side-dream-dept": ("Find Your Dream Department", "Department guide for Intania freshmen", "#C2514E", "Find Your Dream Department",
+   D(departments, "#FDF0EE", "#6E2422", "#D9605A", "#F2A541", "#F3D2CE", "WEB APP · INTANIA", ["FIND YOUR", "DREAM", "DEPARTMENT"], "13 departments · Freshmen")),
+ "side-grad-checklist": ("CP Graduation Roadmap · 2566", "Prerequisite map, credits and GPAX", "#7A2E45", "CompEngChula Graduation Roadmap, curriculum 2566", "grad-checklist"),
  # Clubs and student organisations
  "exp-cu-blockchain": ("CU Blockchain · Tech Team 2026", "AI apps and data pipelines for the club", "#7A1622", "Technology Team, CU Blockchain Society 2026", "cu-blockchain"),
  "exp-stage-play": ("Intania Stage Play Club · 2026", "Lighting, props and backstage coordination", "#3B3355", "Intania Stage Play Club", "stage-play"),
@@ -114,7 +156,7 @@ CARDS = {
  "comp-aihack": ("AIHack Financial · 2025 and 2026", "Debtor prediction with Random Forest", "#A3263A", "AIHack Thailand 2025 certificate of participation", "aihack"),
 }
 LINKED = {  # cards that open something get the arrow
- "ta-2110101", "ta-2110221", "project-lendrisk", "project-intania-calc", "exp-spanisit", "exp-cuee-camp", "comp-agriguard",
+ "ta-2110101", "ta-2110221", "project-lendrisk", "project-intania-calc", "exp-spanisit", "exp-cuee-camp", "comp-agriguard", "side-dream-dept", "side-grad-checklist",
 }
 
 def picture(pic):
