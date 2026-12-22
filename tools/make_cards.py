@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Builds assets/cards/*.svg for the profile README.   pip install fonttools brotli && python3 tools/make_cards.py
+
+Same card as the Chatrphol-Chula-Coursework profile: a 16:9 picture plus a coloured footer.
+The picture is either tools/covers/<name>.jpg or one of the drawings below. Text becomes
+outlines, because GitHub does not load fonts inside README images.
+"""
+import base64, math, pathlib
+from html import escape
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets/cards"
+W, PH, H = 760, 428, 520
+FONTS = {}
+for w in (500, 700, 800):
+    f = TTFont(ROOT / f"tools/fonts/manrope-latin-{w}-normal.woff2")
+    FONTS[w] = (f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm)
+
+def width(s, size, w=700):
+    gs, cm, u = FONTS[w]
+    return sum(gs[cm[ord(c)]].width for c in s) * size / u
+
+def T(x, y, s, size, fill, w=700, a="start"):
+    gs, cm, u = FONTS[w]
+    k = size / u
+    x -= {"start": 0, "middle": .5, "end": 1}[a] * width(s, size, w)
+    pen = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+    for c in s:
+        g = gs[cm[ord(c)]]
+        g.draw(TransformPen(pen, (k, 0, 0, -k, x, y)))
+        x += g.width * k
+    return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
+
+def R(x, y, w, h, fill, r=0, st="none", sw=0, ex=""):
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" fill="{fill}" stroke="{st}" stroke-width="{sw}" {ex}/>'
+def C(x, y, r, fill, st="none", sw=0):
+    return f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="{fill}" stroke="{st}" stroke-width="{sw}"/>'
+def P(d, st="none", sw=0, fill="none", ex=""):
+    return f'<path d="{d}" fill="{fill}" stroke="{st}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" {ex}/>'
+def L(x1, y1, x2, y2, st, sw=3, ex=""):
+    return P(f"M{x1:g} {y1:g}L{x2:g} {y2:g}", st, sw, ex=ex)
+
+# Drawings fill about x 440-730, y 50-380. k=ink, a/b=accents, s=soft tint.
+# python, essentials and pipeline are the coursework cards' drawings, so a TA card matches its course card.
+def python(k, a, b, s):
+    o = R(440, 84, 286, 250, k, 16) + "".join(C(464 + i * 20, 108, 6, c) for i, c in enumerate((b, a, s)))
+    for i, (ind, parts) in enumerate([(0, [(44, a), (96, s)]), (1, [(30, b), (70, s), (40, a)]), (2, [(110, s)]),
+                                      (2, [(54, b), (66, s)]), (1, [(58, a), (44, s)]), (0, [(80, b), (60, s)])]):
+        x = 484 + ind * 24
+        o += T(456, 151 + i * 29, str(i + 1), 14, s, 500)
+        for w, c in parts:
+            o += R(x, 140 + i * 29, w, 13, c, 6); x += w + 9
+    return o + R(590, 312, 136, 58, b, 14) + T(658, 349, ">>> TA", 24, k, 800, "middle")
+
+def essentials(k, a, b, s):
+    o = R(440, 66, 200, 150, "#fff", 14, k, 4)
+    for r in range(4):
+        for c in range(6):
+            v = "010011100110010101101001"[r * 6 + c]
+            o += T(464 + c * 30, 104 + r * 32, v, 23, a if v == "1" else "#B9AFA6", 800, "middle")
+    o += R(510, 190, 216, 150, k, 14) + C(532, 210, 5, a) + C(548, 210, 5, b) + C(564, 210, 5, s)
+    o += R(520, 226, 196, 104, "#fff", 8) + R(534, 240, 70, 76, s, 6)
+    o += R(616, 242, 84, 12, a, 6) + R(616, 264, 62, 10, "#D8CFC6", 5) + R(616, 284, 74, 10, "#D8CFC6", 5) + R(616, 303, 44, 14, b, 7)
+    return o + P("M556 262l-12 16l12 16M582 262l12 16l-12 16", k, 5)
+
+def grader(k, a, b, s):
+    # A grader result sheet: test cases passing, one failing, and the score.
+    o = R(440, 66, 286, 270, "#fff", 18, k, 4) + R(440, 66, 286, 52, k, 18) + R(440, 100, 286, 18, k)
+    o += T(464, 100, "GRADER", 22, "#fff", 800) + R(640, 80, 66, 24, a, 12) + T(673, 98, "Py", 17, k, 800, "middle")
+    for i, ok in enumerate((1, 1, 0, 1, 1)):
+        y = 146 + i * 38
+        o += T(464, y + 6, f"#{i + 1}", 17, k, 700) + R(504, y - 6, 120 - (i * 17) % 50, 12, s, 6)
+        o += C(690, y, 13, a if ok else b)
+        o += P(f"M684 {y}l5 5l9 -10", "#fff", 4) if ok else P(f"M685 {y - 5}l10 10M695 {y - 5}l-10 10", "#fff", 4)
+    return o + R(574, 312, 152, 58, b, 14) + T(650, 350, "80 / 100", 24, "#fff", 800, "middle")
+
+def pipeline(k, a, b, s):
+    o = ""
+    for y, c in ((92, a), (182, b), (272, s)):
+        o += P(f"M440 {y}V{y + 44}A34 11 0 0 0 508 {y + 44}V{y}", k, 4, c) + f'<ellipse cx="474" cy="{y}" rx="34" ry="11" fill="#fff" stroke="{k}" stroke-width="4"/>'
+        o += P(f"M514 {y + 22}C540 {y + 22} 530 204 556 204", k, 4)
+    o += P("M590 160L628 182V226L590 248L552 226V182Z", k, 4, b) + P("M594 176L574 208H590L584 232L606 200H590Z", fill="#fff") + L(628, 204, 648, 204, k, 4)
+    o += R(650, 110, 78, 188, "#fff", 12, k, 4) + "".join(R(662 + i * 19, 280 - h, 14, h, c, 3) for i, (h, c) in enumerate(((34, s), (58, b), (84, a))))
+    return o + P("M664 174L682 156L696 164L716 134", k, 4)
+
+D = lambda *x: x
+# name: (footer line 1, footer line 2, footer colour, alt, cover file OR drawing spec)
+# drawing spec: (fn, background, ink, accent a, accent b, soft, label, title lines, subtitle)
+CARDS = {
+ # Teaching
+ "ta-2110101": ("TA · 2110101 · AY2025", "Survey Eng. Section 10 and general sections", "#28527A", "Teaching assistant, 2110101 Computer Programming",
+   D(python, "#EEF4FA", "#1F3B57", "#4B8BBE", "#FFD04A", "#C9DCEB", "TEACHING ASSISTANT · 2110101", ["COMPUTER", "PROGRAMMING"], "Python · Grader · Q&A")),
+ "ta-2110221": ("TA · 2110221 · AY2025 S2", "Grading, Q&A and coding help", "#A64B1D", "Teaching assistant, 2110221 Computer Engineering Essentials",
+   D(essentials, "#FFF3EA", "#4A2413", "#E2703A", "#F2B35E", "#FBD9C2", "TEACHING ASSISTANT · 2110221", ["COMPUTER", "ENGINEERING", "ESSENTIALS"], "Data · CPU · Web · ML")),
+ "ta-2190101": ("TA · 2190101 · AY2025", "Computer Programming for ISE students", "#22604F", "Teaching assistant, 2190101 Computer Programming (ISE)",
+   D(grader, "#EDF7F2", "#173F34", "#3FA37F", "#E8724C", "#CDE8DC", "TEACHING ASSISTANT · 2190101", ["COMPUTER", "PROGRAMMING", "(ISE)"], "Python · Grader · International")),
+ "ta-2100202": ("TA · 2100202 · AY2026 S2", "Planned, for non-CP students", "#6B3A8C", "Teaching assistant (planned), 2100202 Introduction to Big Data",
+   D(pipeline, "#F6F0FB", "#33204A", "#9B6BD0", "#F3A33C", "#8CC5BF", "TEACHING ASSISTANT · 2100202", ["INTRODUCTION", "TO BIG DATA"], "Planned · AY2026 Semester 2")),
+ # Personal projects
+ "project-lendrisk": ("LendRisk · Credit Risk Modeling", "589k Lending Club loans, scorecard, Streamlit", "#2C5A4B", "LendRisk, credit risk modeling on Lending Club loan data", "lendrisk"),
+ "project-intania-calc": ("Intania Department Calculator · 2025", "Streamlit app in pure Python, 1,500+ views", "#8E1B1B", "Intania Department Calculator 2025", "intania-calc"),
+ # Clubs and student organisations
+ "exp-cu-blockchain": ("Technology Team · CU Blockchain 2026", "AI apps and data pipelines for club projects", "#7A1622", "Technology Team, CU Blockchain Society 2026", "cu-blockchain"),
+ "exp-stage-play": ("Intania Stage Play Club · 2026", "Lighting, props and backstage coordination", "#3B3355", "Intania Stage Play Club", "stage-play"),
+ "exp-spanisit": ("Spanisit68 · Statistics Affairs", "Secretary, data cleaning in Sheets and Colab", "#A8406F", "Student Council of Chulalongkorn University, Spanisit68", "spanisit"),
+ "exp-sgcu": ("SGCU68 · Wellness Practitioner", "Wellness policy and graphics for SGCU", "#B23A48", "Student Government of Chulalongkorn University, SGCU68", "sgcu"),
+ "exp-cuee-camp": ("CUEE Camp III · Front-end Developer", "Camp website in HTML, Bootstrap and JavaScript", "#56663F", "CUEE Camp III website, front-end developer", "cuee-camp"),
+ # Competitions
+ "comp-agriguard": ("AgriGuard · CU LegalTech Year 8", "Pre-harvest fruit deals with AI contract checks", "#2F6B3A", "AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8", "agriguard"),
+ "comp-cu-legaltech": ("Chula LegalTech Year 8 · 2026", "Team ReLaw, in progress", "#5B4B9A", "Chula LegalTech Year 8 competition", "cu-legaltech"),
+ "comp-aihack": ("AIHack Financial · 2025 and 2026", "Debtor prediction with Random Forest", "#A3263A", "AIHack Thailand 2025 certificate of participation", "aihack"),
+}
+LINKED = {  # cards that open something get the arrow
+ "ta-2110101", "ta-2110221", "project-lendrisk", "project-intania-calc", "exp-spanisit", "exp-cuee-camp", "comp-agriguard",
+}
+
+def picture(pic):
+    if isinstance(pic, str):
+        b = base64.b64encode((ROOT / f"tools/covers/{pic}.jpg").read_bytes()).decode()
+        return f'<image width="{W}" height="{PH}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{b}"/>'
+    fn, bg, k, a, b, s, label, lines, tag = pic
+    size = min(52, *(385 / width(l, 1, 800) for l in lines))
+    lh = size * 1.14
+    y = 214 - (len(lines) * lh) / 2 + size * .8
+    art = R(0, 0, W, PH, bg) + T(34, y - size * .8 - 24, label, 18 if len(label) > 14 else 26, k, 700)
+    art += "".join(T(34, y + i * lh, l, size, k, 800) for i, l in enumerate(lines))
+    return art + T(34, y + (len(lines) - 1) * lh + 44, tag, 21, k, 500) + fn(k, a, b, s)
+
+def build(name, head, sub, foot, alt, pic):
+    assert width(head, 29, 800) < 650 and width(sub, 24, 500) < 650, name
+    arrow = P("M700 484L724 460M704 460H724V480", "#FFFFFF", 4) if name in LINKED else ""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img"><title>{escape(alt)}</title>'
+           f'<clipPath id="c"><rect width="{W}" height="{H}" rx="24"/></clipPath><g clip-path="url(#c)">{R(0, 0, W, H, foot)}{picture(pic)}{R(0, PH, W, H - PH, foot)}'
+           + T(32, 466, head, 29, "#FFFFFF", 800) + T(32, 499, sub, 24, "#FFFFFF", 500)
+           + arrow + f'</g>{R(1.5, 1.5, W - 3, H - 3, "none", 23, foot, 3)}</svg>')
+    (OUT / f"{name}.svg").write_text(svg)
+
+# Buttons: a short wide banner that links out. name: (small label, title, address, colour, accent, alt, icon)
+BW, BH = 760, 190
+
+def browser_icon(c, a):
+    return (R(36, 40, 140, 110, "#fff", 16) + R(36, 40, 140, 30, a, 16) + R(36, 58, 140, 12, a)
+            + C(54, 55, 5, "#fff") + C(70, 55, 5, "#fff") + C(86, 55, 5, "#fff")
+            + R(52, 84, 58, 50, c, 8, ex='fill-opacity=".25"') + R(120, 86, 42, 10, c, 5) + R(120, 104, 32, 10, "#D9D2E6", 5) + R(120, 122, 38, 10, "#D9D2E6", 5))
+
+def cards_icon(c, a):
+    # Three stacked course cards; the front one has the coloured footer.
+    o = ""
+    for dx, dy, foot in ((64, 30, "#8E9AC9"), (50, 44, "#B7C0E3"), (36, 58, a)):
+        o += R(dx, dy, 132, 96, "#fff", 14) + P(f"M{dx} {dy + 66}H{dx + 132}V{dy + 82}Q{dx + 132} {dy + 96} {dx + 118} {dy + 96}H{dx + 14}Q{dx} {dy + 96} {dx} {dy + 82}Z", fill=foot)
+    return o + R(52, 74, 70, 12, c, 6, ex='fill-opacity=".25"') + R(52, 94, 96, 10, c, 5, ex='fill-opacity=".15"')
+
+BUTTONS = {
+ "btn-portfolio": ("VISIT MY", "Web Portfolio", "chatrphol-nine-portfolio.vercel.app", "#2E2142", "#BC97DD", "Visit my web portfolio", browser_icon),
+ "btn-coursework": ("BROWSE MY", "Chula Coursework", "Every course and project, one card each", "#1B2450", "#F5AE72", "Browse my Chula coursework", cards_icon),
+}
+
+def button(name, small, title, addr, c, a, alt, icon):
+    assert width(title, 44, 800) < 470 and width(addr, 21, 500) < 470, name
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{BW}" height="{BH}" viewBox="0 0 {BW} {BH}" role="img"><title>{escape(alt)}</title>'
+           + R(0, 0, BW, BH, c, 24) + icon(c, a)
+           + T(212, 68, small, 19, a, 800) + T(212, 118, title, 44, "#FFFFFF", 800) + T(212, 152, addr, 21, "#D8D4E4", 500)
+           + C(700, 95, 30, a) + P("M688 107L712 83M692 83H712V103", c, 4) + "</svg>")
+    (OUT / f"{name}.svg").write_text(svg)
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for n, c in CARDS.items():
+        build(n, *c)
+    for n, b in BUTTONS.items():
+        button(n, *b)
+    print(len(CARDS), "cards,", len(BUTTONS), "buttons")
