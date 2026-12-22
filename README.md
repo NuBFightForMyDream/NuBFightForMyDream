@@ -109,6 +109,16 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 
 </details>
 
+<details open>
+<summary><h2>🚀 Personal Projects</h2></summary>
+
+<p align="center">
+  <a href="https://github.com/NuBFightForMyDream/LendRisk_CreditRiskModeling_LendingClubLoanData"><img src="assets/cards/project-lendrisk.svg" width="32%" alt="LendRisk, credit risk modeling on Lending Club loan data" /></a>
+  <a href="https://github.com/NuBFightForMyDream/Intania_Department_Calculator_2025"><img src="assets/cards/project-intania-calc.svg" width="32%" alt="Intania Department Calculator 2025" /></a>
+</p>
+
+</details>
+
 ## 🏆 Extracurricular Activities
 
 <details open>
@@ -153,15 +163,6 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 
 </details>
 
-<details open>
-<summary><h2>🚀 Personal Projects</h2></summary>
-
-<p align="center">
-  <a href="https://github.com/NuBFightForMyDream/LendRisk_CreditRiskModeling_LendingClubLoanData"><img src="assets/cards/project-lendrisk.svg" width="32%" alt="LendRisk, credit risk modeling on Lending Club loan data" /></a>
-  <a href="https://github.com/NuBFightForMyDream/Intania_Department_Calculator_2025"><img src="assets/cards/project-intania-calc.svg" width="32%" alt="Intania Department Calculator 2025" /></a>
-</p>
-
-</details>
 
 ## 📄 Resume 
 🚧 In progress: I'm rewriting my resume, and it will be linked here when it's ready.
