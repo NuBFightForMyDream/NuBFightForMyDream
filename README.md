@@ -127,7 +127,7 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 
 <p align="center">
   <a href="https://github.com/NuBFightForMyDream/AgriGuard_CULegalTechYr8_ReLaw"><img src="assets/cards/comp-agriguard.svg" width="380" alt="AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8" /></a>
-  <img src="assets/cards/comp-cu-legaltech.svg" width="380" alt="Chula LegalTech Year 8 competition" />
+  <img src="assets/cards/comp-gci.svg" width="380" alt="GCI World 2026, data science and AI program" />
   <img src="assets/cards/comp-aihack.svg" width="380" alt="AIHack Thailand 2025 certificate of participation" />
 </p>
 

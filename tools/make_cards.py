@@ -110,7 +110,7 @@ CARDS = {
  "exp-cuee-camp": ("CUEE Camp III · Front-end Developer", "Camp website in HTML, Bootstrap and JavaScript", "#56663F", "CUEE Camp III website, front-end developer", "cuee-camp"),
  # Competitions
  "comp-agriguard": ("AgriGuard · CU LegalTech Year 8", "Pre-harvest fruit deals with AI contract checks", "#2F6B3A", "AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8", "agriguard"),
- "comp-cu-legaltech": ("Chula LegalTech Year 8 · 2026", "Team ReLaw, in progress", "#5B4B9A", "Chula LegalTech Year 8 competition", "cu-legaltech"),
+ "comp-gci": ("GCI World · Data Science & AI 2026", "Data science and ML program, in progress", "#3A4A63", "GCI World 2026, data science and AI program", "gci"),
  "comp-aihack": ("AIHack Financial · 2025 and 2026", "Debtor prediction with Random Forest", "#A3263A", "AIHack Thailand 2025 certificate of participation", "aihack"),
 }
 LINKED = {  # cards that open something get the arrow
