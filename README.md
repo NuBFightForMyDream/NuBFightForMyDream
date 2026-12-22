@@ -91,10 +91,10 @@
 Teaching assistant at the Department of Computer Engineering since August 2025: answering questions, grading and helping students with their code.
 
 <p align="center">
-  <a href="https://github.com/Chatrphol-Chula-Coursework/2110101-Computer-Programming"><img src="assets/cards/ta-2110101.svg" width="380" alt="Teaching assistant, 2110101 Computer Programming" /></a>
-  <a href="https://github.com/Chatrphol-Chula-Coursework/2110221_Computer_Engineering_Essentials"><img src="assets/cards/ta-2110221.svg" width="380" alt="Teaching assistant, 2110221 Computer Engineering Essentials" /></a>
-  <img src="assets/cards/ta-2190101.svg" width="380" alt="Teaching assistant, 2190101 Computer Programming (ISE)" />
-  <img src="assets/cards/ta-2100202.svg" width="380" alt="Teaching assistant (planned), 2100202 Introduction to Big Data" />
+  <a href="https://github.com/Chatrphol-Chula-Coursework/2110101-Computer-Programming"><img src="assets/cards/ta-2110101.svg" width="32%" alt="Teaching assistant, 2110101 Computer Programming" /></a>
+  <a href="https://github.com/Chatrphol-Chula-Coursework/2110221_Computer_Engineering_Essentials"><img src="assets/cards/ta-2110221.svg" width="32%" alt="Teaching assistant, 2110221 Computer Engineering Essentials" /></a>
+  <img src="assets/cards/ta-2190101.svg" width="32%" alt="Teaching assistant, 2190101 Computer Programming (ISE)" />
+  <img src="assets/cards/ta-2100202.svg" width="32%" alt="Teaching assistant (planned), 2100202 Introduction to Big Data" />
 </p>
 
 </details>
@@ -103,8 +103,8 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 <summary><h3>🎭 Clubs</h3></summary>
 
 <p align="center">
-  <img src="assets/cards/exp-cu-blockchain.svg" width="380" alt="Technology Team, CU Blockchain Society 2026" />
-  <img src="assets/cards/exp-stage-play.svg" width="380" alt="Intania Stage Play Club" />
+  <img src="assets/cards/exp-cu-blockchain.svg" width="32%" alt="Technology Team, CU Blockchain Society 2026" />
+  <img src="assets/cards/exp-stage-play.svg" width="32%" alt="Intania Stage Play Club" />
 </p>
 
 </details>
@@ -115,9 +115,9 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 <summary><h3>🏛️ Student Organizations & Camps</h3></summary>
 
 <p align="center">
-  <a href="https://github.com/NuBFightForMyDream/CUEE_Camp_III_Website"><img src="assets/cards/exp-cuee-camp.svg" width="380" alt="CUEE Camp III website, front-end developer" /></a>
-  <a href="https://www.facebook.com/share/p/1Nn1voLN6i/"><img src="assets/cards/exp-spanisit.svg" width="380" alt="Student Council of Chulalongkorn University, Spanisit68" /></a>
-  <img src="assets/cards/exp-sgcu.svg" width="380" alt="Student Government of Chulalongkorn University, SGCU68" />
+  <a href="https://github.com/NuBFightForMyDream/CUEE_Camp_III_Website"><img src="assets/cards/exp-cuee-camp.svg" width="32%" alt="CUEE Camp III website, front-end developer" /></a>
+  <a href="https://www.facebook.com/share/p/1Nn1voLN6i/"><img src="assets/cards/exp-spanisit.svg" width="32%" alt="Student Council of Chulalongkorn University, Spanisit68" /></a>
+  <img src="assets/cards/exp-sgcu.svg" width="32%" alt="Student Government of Chulalongkorn University, SGCU68" />
 </p>
 
 </details>
@@ -126,9 +126,9 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 <summary><h3>🥇 Competitions</h3></summary>
 
 <p align="center">
-  <a href="https://github.com/NuBFightForMyDream/AgriGuard_CULegalTechYr8_ReLaw"><img src="assets/cards/comp-agriguard.svg" width="380" alt="AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8" /></a>
-  <img src="assets/cards/comp-gci.svg" width="380" alt="GCI World 2026, data science and AI program" />
-  <img src="assets/cards/comp-aihack.svg" width="380" alt="AIHack Thailand 2025 certificate of participation" />
+  <a href="https://github.com/NuBFightForMyDream/AgriGuard_CULegalTechYr8_ReLaw"><img src="assets/cards/comp-agriguard.svg" width="32%" alt="AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8" /></a>
+  <img src="assets/cards/comp-gci.svg" width="32%" alt="GCI World 2026, data science and AI program" />
+  <img src="assets/cards/comp-aihack.svg" width="32%" alt="AIHack Thailand 2025 certificate of participation" />
 </p>
 
 </details>
@@ -157,8 +157,8 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 <summary><h2>🚀 Personal Projects</h2></summary>
 
 <p align="center">
-  <a href="https://github.com/NuBFightForMyDream/LendRisk_CreditRiskModeling_LendingClubLoanData"><img src="assets/cards/project-lendrisk.svg" width="380" alt="LendRisk, credit risk modeling on Lending Club loan data" /></a>
-  <a href="https://github.com/NuBFightForMyDream/Intania_Department_Calculator_2025"><img src="assets/cards/project-intania-calc.svg" width="380" alt="Intania Department Calculator 2025" /></a>
+  <a href="https://github.com/NuBFightForMyDream/LendRisk_CreditRiskModeling_LendingClubLoanData"><img src="assets/cards/project-lendrisk.svg" width="32%" alt="LendRisk, credit risk modeling on Lending Club loan data" /></a>
+  <a href="https://github.com/NuBFightForMyDream/Intania_Department_Calculator_2025"><img src="assets/cards/project-intania-calc.svg" width="32%" alt="Intania Department Calculator 2025" /></a>
 </p>
 
 </details>

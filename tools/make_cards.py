@@ -13,7 +13,7 @@ from fontTools.pens.transformPen import TransformPen
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/cards"
-W, PH, H = 760, 428, 520
+W, PH, H = 760, 428, 556   # shown about 270 px wide, three to a row, so the footer text is large
 FONTS = {}
 for w in (500, 700, 800):
     f = TTFont(ROOT / f"tools/fonts/manrope-latin-{w}-normal.woff2")
@@ -100,17 +100,17 @@ CARDS = {
  "ta-2100202": ("TA · 2100202 · AY2026 S2", "Planned, for non-CP students", "#6B3A8C", "Teaching assistant (planned), 2100202 Introduction to Big Data",
    D(pipeline, "#F6F0FB", "#33204A", "#9B6BD0", "#F3A33C", "#8CC5BF", "TEACHING ASSISTANT · 2100202", ["INTRODUCTION", "TO BIG DATA"], "Planned · AY2026 Semester 2")),
  # Personal projects
- "project-lendrisk": ("LendRisk · Credit Risk Modeling", "589k Lending Club loans, scorecard, Streamlit", "#2C5A4B", "LendRisk, credit risk modeling on Lending Club loan data", "lendrisk"),
- "project-intania-calc": ("Intania Department Calculator · 2025", "Streamlit app in pure Python, 1,500+ views", "#8E1B1B", "Intania Department Calculator 2025", "intania-calc"),
+ "project-lendrisk": ("LendRisk · Credit Risk Modeling", "589k loans, scorecard, Streamlit app", "#2C5A4B", "LendRisk, credit risk modeling on Lending Club loan data", "lendrisk"),
+ "project-intania-calc": ("Intania Dept. Calculator · 2025", "Streamlit app in pure Python, 1,500+ views", "#8E1B1B", "Intania Department Calculator 2025", "intania-calc"),
  # Clubs and student organisations
- "exp-cu-blockchain": ("Technology Team · CU Blockchain 2026", "AI apps and data pipelines for club projects", "#7A1622", "Technology Team, CU Blockchain Society 2026", "cu-blockchain"),
+ "exp-cu-blockchain": ("CU Blockchain · Tech Team 2026", "AI apps and data pipelines for the club", "#7A1622", "Technology Team, CU Blockchain Society 2026", "cu-blockchain"),
  "exp-stage-play": ("Intania Stage Play Club · 2026", "Lighting, props and backstage coordination", "#3B3355", "Intania Stage Play Club", "stage-play"),
  "exp-spanisit": ("Spanisit68 · Statistics Affairs", "Secretary, data cleaning in Sheets and Colab", "#A8406F", "Student Council of Chulalongkorn University, Spanisit68", "spanisit"),
  "exp-sgcu": ("SGCU68 · Wellness Practitioner", "Wellness policy and graphics for SGCU", "#B23A48", "Student Government of Chulalongkorn University, SGCU68", "sgcu"),
- "exp-cuee-camp": ("CUEE Camp III · Front-end Developer", "Camp website in HTML, Bootstrap and JavaScript", "#56663F", "CUEE Camp III website, front-end developer", "cuee-camp"),
+ "exp-cuee-camp": ("CUEE Camp III · Front-end Dev", "Camp website, HTML, Bootstrap, JS", "#56663F", "CUEE Camp III website, front-end developer", "cuee-camp"),
  # Competitions
- "comp-agriguard": ("AgriGuard · CU LegalTech Year 8", "Pre-harvest fruit deals with AI contract checks", "#2F6B3A", "AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8", "agriguard"),
- "comp-gci": ("GCI World · Data Science & AI 2026", "Data science and ML program, in progress", "#3A4A63", "GCI World 2026, data science and AI program", "gci"),
+ "comp-agriguard": ("AgriGuard · CU LegalTech Year 8", "Pre-harvest fruit deals, AI contracts", "#2F6B3A", "AgriGuard, team ReLaw's prototype for Chula LegalTech Year 8", "agriguard"),
+ "comp-gci": ("GCI World 2026 · DS & AI", "Data science and ML program, in progress", "#3A4A63", "GCI World 2026, data science and AI program", "gci"),
  "comp-aihack": ("AIHack Financial · 2025 and 2026", "Debtor prediction with Random Forest", "#A3263A", "AIHack Thailand 2025 certificate of participation", "aihack"),
 }
 LINKED = {  # cards that open something get the arrow
@@ -125,16 +125,18 @@ def picture(pic):
     size = min(52, *(385 / width(l, 1, 800) for l in lines))
     lh = size * 1.14
     y = 214 - (len(lines) * lh) / 2 + size * .8
-    art = R(0, 0, W, PH, bg) + T(34, y - size * .8 - 24, label, 18 if len(label) > 14 else 26, k, 700)
+    art = R(0, 0, W, PH, bg) + T(34, y - size * .8 - 24, label, 24, k, 700)
     art += "".join(T(34, y + i * lh, l, size, k, 800) for i, l in enumerate(lines))
-    return art + T(34, y + (len(lines) - 1) * lh + 44, tag, 21, k, 500) + fn(k, a, b, s)
+    return art + T(34, y + (len(lines) - 1) * lh + 48, tag, 28, k, 500) + fn(k, a, b, s)
 
 def build(name, head, sub, foot, alt, pic):
-    assert width(head, 29, 800) < 650 and width(sub, 24, 500) < 650, name
-    arrow = P("M700 484L724 460M704 460H724V480", "#FFFFFF", 4) if name in LINKED else ""
+    assert width(head, 40, 800) < 640 and width(sub, 30, 500) < 640, name
+    if not isinstance(pic, str):
+        assert width(pic[6], 24, 700) < 400 and width(pic[8], 28, 500) < 400, name
+    arrow = P("M690 510L726 474M696 474H726V504", "#FFFFFF", 5) if name in LINKED else ""
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img"><title>{escape(alt)}</title>'
            f'<clipPath id="c"><rect width="{W}" height="{H}" rx="24"/></clipPath><g clip-path="url(#c)">{R(0, 0, W, H, foot)}{picture(pic)}{R(0, PH, W, H - PH, foot)}'
-           + T(32, 466, head, 29, "#FFFFFF", 800) + T(32, 499, sub, 24, "#FFFFFF", 500)
+           + T(32, 482, head, 40, "#FFFFFF", 800) + T(32, 528, sub, 30, "#FFFFFF", 500)
            + arrow + f'</g>{R(1.5, 1.5, W - 3, H - 3, "none", 23, foot, 3)}</svg>')
     (OUT / f"{name}.svg").write_text(svg)
 
