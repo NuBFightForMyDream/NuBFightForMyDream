@@ -11,7 +11,7 @@
 
 | When | Study | University  | GPAX |
 |---|---|---|---|
-| Jan 2026 – Current | **Computer Engineering (CP52)**, transferred from Electrical Engineering | Chulalongkorn University | 2.58 (expected) |
+| Jan 2026 – Current | **Computer Engineering (CP52)**, transferred from Electrical Engineering | Chulalongkorn University | 2.48 (expected) |
 | Aug 2024 – Dec 2025 | **Electrical Engineering (108)** | Chulalongkorn University | 2.88 |
 | 2018-2021 , 2021-2024 | **Arts-Mathematics** program | Suankularb Witthayalai School & Triam Udom Suksa School | 3.30 |
 
@@ -21,6 +21,8 @@
 
 - 💼 **Tech Consulting:** applying tech to real-world business problems, Operation Management. My goal is a Tech Consultant role at a Big 4 firm.
   - 💳 **Credit Risk Modeling:** default risk (PD, LGD, EAD), expected credit loss, scorecards and lending policy, practised in [LendRisk](https://github.com/NuBFightForMyDream/LendRisk_CreditRiskModeling_LendingClubLoanData)
+  - 📈 **Market Risk Management:** measuring and managing losses from market price moves (interest rates, FX, equities), with Value at Risk (VaR), Expected Shortfall, stress testing and backtesting
+  - ⚙️ **Tech Enablement:** helping organizations adopt technology that fits how they work, through process improvement, system implementation, automation and user training
 
 **Also interested in**
 
