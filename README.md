@@ -11,7 +11,7 @@
 
 | When | Study | University  | GPAX |
 |---|---|---|---|
-| Jan 2026 – Current | **Computer Engineering (CP52)**, transferred from Electrical Engineering | Chulalongkorn University | 2.48 (expected) |
+| Jan 2026 – Current | **Computer Engineering (CP52)**, transferred from Electrical Engineering | Chulalongkorn University | 2.55  |
 | Aug 2024 – Dec 2025 | **Electrical Engineering (108)** | Chulalongkorn University | 2.88 |
 | 2018-2021 , 2021-2024 | **Arts-Mathematics** program | Suankularb Witthayalai School & Triam Udom Suksa School | 3.30 |
 
