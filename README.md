@@ -180,3 +180,5 @@ Teaching assistant at the Department of Computer Engineering since August 2025: 
 🚧 In progress: I'm rewriting my resume, and it will be linked here when it's ready.
 
 <sub>Cards are built by [tools/make_cards.py](tools/make_cards.py) (`pip install fonttools brotli && python3 tools/make_cards.py`), the same way as the coursework profile.</sub>
+
+[![GitHub Streak](https://github-readme-streak-stats-eight.vercel.app?user=NuBFightForMyDream&theme=tokyonight-duo)](https://git.io/streak-stats)
